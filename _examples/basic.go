@@ -21,11 +21,11 @@ func main() {
 		panic(err)
 	}
 
-	expiry, err := lock.Lock(ctx, "foo", 200*time.Millisecond)
+	expire_time, err := lock.Lock(ctx, "foo", 200*time.Millisecond)
 	if err != nil {
 		fmt.Println(err)
 	} else {
-		fmt.Printf("got lock, with expiry %s\n", expiry)
+		fmt.Printf("got lock, with expiry %s\n", expire_time)
 	}
 	defer lock.UnLock(ctx, "foo")
 }
